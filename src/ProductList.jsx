@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import './ProductList.css'
 import CartItem from './CartItem';
+import { addItem } from './CartSlice';
 function ProductList({ onHomeClick }) {
     const [showCart, setShowCart] = useState(false);
     const [showPlants, setShowPlants] = useState(false); // State to control the visibility of the About Us page
-
+    const [addecToCart, setAddedToCart] = useState({});
     const plantsArray = [
         {
             category: "Air Purifying Plants",
@@ -252,6 +253,13 @@ function ProductList({ onHomeClick }) {
         e.preventDefault();
         setShowCart(false);
     };
+    const handleAddToCart = (plant) => {
+        dispatch(addItem(plant));
+        setAddedToCart((prevState) => ({
+            ...prevState,
+            [plant.name]: true,
+        }));
+    };
     return (
         <div>
             <div className="navbar" style={styleObj}>
@@ -274,7 +282,24 @@ function ProductList({ onHomeClick }) {
             </div>
             {!showCart ? (
                 <div className="product-grid">
-
+                    {plantsArray.map((value) => (
+                        <div key={value.category}>
+                            <div className="plantname_heading">
+                                <h2 className="plant_heading">{value.category}</h2>
+                            </div>
+                <div className="product-list">
+                    {value.plants.map((plant) => (
+                    <div className="product-card" key={plant.name}>
+                        <img className="product-image" src={plant.image} alt={plant.name} />
+                        <h3 className="product-title">{plant.name}</h3>
+                        <p>{plant.description}</p>
+                        <p className="product-price">{plant.cost}</p>
+                        <button className="product-button" onClick={() => handleAddToCart(plant)}>Add To Cart</button>
+                    </div>
+                ))}
+            </div>
+        </div>
+    ))}
 
                 </div>
             ) : (
