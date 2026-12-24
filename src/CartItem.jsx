@@ -1,6 +1,7 @@
 import React from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { removeItem, updateQuantity } from './CartSlice';
+
 import './CartItem.css';
 
 const CartItem = ({ onContinueShopping }) => {
@@ -12,8 +13,8 @@ const CartItem = ({ onContinueShopping }) => {
     let totalAmount = 0;
     cart.forEach((item) => {
         const { cost, quantity } = item;
-        cost = parseFloat(cost.substring(1));
-        totalAmount += quantity * cost;
+        const price = parseFloat(cost.substring(1));
+        totalAmount += quantity * price;
     });
     return totalAmount;
   };
